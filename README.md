@@ -1,6 +1,6 @@
-# Restaurante Sabor de Família — Catálogo online
+# Restaurante Sabor de Família — Site com catálogo online
 
-Catálogo online fixo do Restaurante Sabor de Família, Ibaiti/PR, com pedido no WhatsApp.
+Site completo do Restaurante Sabor de Família, Ibaiti/PR — quem somos, como funciona, cardápio com pedido no WhatsApp, galeria, avaliações, delivery e contato.
 
 - Arquivo principal: `index.html` (um arquivo só, sem banco de dados)
 - Para trocar WhatsApp, endereço, horário, preços e pratos, edite o começo do `<script>` no `index.html`
