@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Sabor de Família | Marmita em Ibaiti/PR — Cardápio e Pedido no WhatsApp</title>
+<meta name="description" content="Peça sua marmita no Restaurante Sabor de Família em Ibaiti/PR. Sabor caseiro, pedido direto no WhatsApp. Mais que uma refeição, é o sabor da família!">
+<style>
+/* ============================================================
+   SABOR DE FAMÍLIA — CATÁLOGO ONLINE FIXO, SEM BANCO DE DADOS
+   Catálogo fixo: o cardápio está dentro da página.
+   Troque pelos dados reais do restaurante no começo do <script>:
+   1) WHATSAPP, ENDEREÇO, HORÁRIO, TAXA, TEMPO e BAIRROS
+   2) ITENS — nome, preço, descrição e categoria.
+      Os pratos e preços abaixo são EXEMPLOS para mostrar como fica.
+   3) FOTOS — coloque na pasta "fotos" como foto01.jpg, foto02.jpg...
+      Sem foto, aparece "COLOQUE SUA FOTO AQUI".
+   Cores da logo: preto, amarelo/dourado e branco.
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#FFF8E6;color:#222;padding-bottom:110px}
+.topo{position:sticky;top:0;z-index:10;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid #FFC300}
+.topo b{font-size:17px}
+.topo a{background:#25D366;color:#fff;text-decoration:none;font-weight:bold;padding:9px 14px;border-radius:10px;font-size:14px}
+.hero{background:#111;color:#fff;text-align:center;padding:34px 18px 30px;border-bottom:4px solid #FFC300}
+.hero .foto-hero{height:170px;background:#222;border:2px solid #FFC300;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#FFC300;margin-bottom:16px}
+.hero .foto-hero img{width:100%;height:170px;object-fit:cover;border-radius:14px;display:block}
+.hero h1{font-size:30px}
+.hero h1 span{color:#FFC300}
+.hero p{margin:10px 0 18px;color:#FFE082;font-size:15px}
+.hero .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .btns a{padding:13px 18px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:15px}
+.btn-ver{background:#FFC300;color:#111}
+.btn-pedir{background:#25D366;color:#fff}
+.secao{padding:22px 16px 6px}
+.secao h2{font-size:21px;color:#111;margin-bottom:4px}
+.secao .sub{font-size:14px;color:#666;margin-bottom:14px}
+.busca{padding:0 16px 12px}
+.busca input{width:100%;padding:13px 14px;font-size:16px;border:2px solid #FFC300;border-radius:12px;background:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px}
+.cats button{white-space:nowrap;padding:9px 14px;border-radius:20px;border:2px solid #111;background:#fff;font-weight:bold;cursor:pointer;color:#111}
+.cats button.on{background:#111;color:#FFC300}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.foto{height:130px;background:#FFE082;display:flex;align-items:center;justify-content:center;text-align:center;color:#111;font-weight:bold;font-size:13px;padding:10px}
+.foto img{width:100%;height:130px;object-fit:cover;display:block}
+.info{padding:12px}
+.info h3{font-size:15px;min-height:38px}
+.info .desc{font-size:13px;color:#666;min-height:32px;margin-top:4px}
+.preco{color:#15803D;font-size:18px;font-weight:bold;margin:6px 0}
+.qtd{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qtd button{width:36px;height:36px;font-size:20px;border-radius:8px;border:1px solid #ccc;background:#eee;cursor:pointer}
+.qtd span{font-weight:bold;min-width:20px;text-align:center}
+.add{width:100%;margin-top:10px;padding:11px;background:#111;color:#FFC300;border:0;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.caixa{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:15px;line-height:1.6}
+.caixa b{color:#111}
+.cart{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10;border-top:3px solid #FFC300}
+.cart b{font-size:15px}
+.cart button{background:#25D366;color:#fff;border:0;padding:13px 16px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.flutuante{position:fixed;right:16px;bottom:92px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:10}
+.aviso{padding:10px 16px;font-size:13px;color:#666;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topo"><b id="topo-nome">RESTAURANTE SABOR DE FAMÍLIA</b><a href="#" onclick="pedir();return false;">Pedir agora</a></div>
+
+<div class="hero">
+  <div class="foto-hero">FOTO DO PRATO PRINCIPAL AQUI<br>(fotos/hero.jpg)</div>
+  <h1>RESTAURANTE <span>SABOR DE FAMÍLIA</span></h1>
+  <p>Mais que uma refeição, é o sabor da família! Sabor caseiro — vem experimentar!</p>
+  <div class="btns">
+    <a class="btn-ver" href="#cardapio">Ver cardápio</a>
+    <a class="btn-pedir" href="#" onclick="pedir();return false;">Pedir no WhatsApp</a>
+  </div>
+</div>
+
+<div class="secao" id="cardapio"><h2>Cardápio</h2><p class="sub">Escolha, monte seu pedido e envie pronto no WhatsApp.</p></div>
+<div class="busca"><input id="busca" placeholder="Buscar no cardápio... Ex: marmita, feijoada" oninput="render()"></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<p class="aviso">Preços e pratos de exemplo — troque pelos dados reais do restaurante.</p>
+
+<div class="secao"><h2>Delivery</h2><p class="sub">Como funciona a entrega</p>
+  <div class="caixa" id="delivery"></div>
+</div>
+
+<div class="secao"><h2>Sobre o restaurante</h2><p class="sub">Um pouco da nossa história</p>
+  <div class="caixa">Restaurante familiar em <b>Ibaiti/PR</b>, com comida caseira feita na hora, ingredientes frescos e aquele tempero de casa. Almoço no local e delivery. <span style="color:#666">(Troque este texto pela história real do restaurante.)</span></div>
+</div>
+
+<div class="secao"><h2>Horário e localização</h2><p class="sub">Quando estamos abertos e onde nos encontrar</p>
+  <div class="caixa" id="local"></div>
+</div>
+
+<a class="flutuante" href="#" onclick="pedir();return false;" title="Chamar no WhatsApp">💬</a>
+
+<div class="cart">
+  <div><b id="resumo">Seu pedido (0 itens)</b><br><span id="total">Total: R$ 0,00</span></div>
+  <button onclick="pedir()">Enviar pedido no WhatsApp</button>
+</div>
+
+<script>
+/* ============ EDITE AQUI — COMEÇO ============ */
+const NOME = "Restaurante Sabor de Família";
+const CIDADE = "Ibaiti/PR";
+const WHATSAPP = "5500000000000";           // <-- WhatsApp do restaurante, só números, com DDD. Ex: 5543912345678
+const ENDERECO = "Endereço completo — Ibaiti/PR"; // <-- endereço completo
+const HORARIO = "Horário de funcionamento — trocar pelo real"; // <-- horário
+const TAXA = "R$ 5,00";                     // <-- taxa de entrega (EXEMPLO)
+const TEMPO = "30 a 45 min";                // <-- tempo médio de entrega (EXEMPLO)
+const BAIRROS = "Centro, Ibaiti/PR";        // <-- bairros atendidos (EXEMPLO)
+const PAGAMENTO = "Pix, cartão e dinheiro";  // <-- formas de pagamento
+
+const CATEGORIAS = ["Todos","Marmitas","Pratos Principais","Entradas","Lanches","Bebidas","Sobremesas"];
+
+// ITENS — pratos e preços de EXEMPLO, troque pelos reais do restaurante.
+// Marmitas P/M/G com descrição genérica (sem a carne do dia) funcionam no catálogo fixo.
+const ITENS = [
+  {id:1,  nome:"Marmita P",                preco:16.00, cat:"Marmitas", desc:"Arroz, feijão, 1 mistura e salada.", foto:"fotos/foto03.jpg"},
+  {id:2,  nome:"Marmita M",                preco:20.00, cat:"Marmitas", desc:"Arroz, feijão, 2 misturas e salada.", foto:"fotos/foto04.jpg"},
+  {id:3,  nome:"Marmita G",                preco:25.00, cat:"Marmitas", desc:"Arroz, feijão, 2 misturas, salada e farofa.", foto:"fotos/foto05.jpg"},
+  {id:4,  nome:"Feijoada completa",        preco:32.90, cat:"Pratos Principais", desc:"Feijoada, arroz, couve, farofa e laranja.", foto:"fotos/foto01.jpg"},
+  {id:5,  nome:"Frango caipira com polenta",preco:29.90, cat:"Pratos Principais", desc:"Frango caipira, polenta cremosa e salada.", foto:"fotos/foto02.jpg"},
+  {id:6,  nome:"Pastel de carne (3 un.)",  preco:14.00, cat:"Entradas", desc:"Pastel crocante de carne com queijo.", foto:"fotos/foto06.jpg"},
+  {id:7,  nome:"X-tudo",                   preco:22.00, cat:"Lanches", desc:"Pão, carne, queijo, ovo, alface e tomate.", foto:"fotos/foto07.jpg"},
+  {id:8,  nome:"Refrigerante lata 350ml",  preco:6.00,  cat:"Bebidas", desc:"Coca-Cola, Guaraná ou laranja.", foto:"fotos/foto08.jpg"},
+  {id:9,  nome:"Suco natural 500ml",       preco:8.00,  cat:"Bebidas", desc:"Laranja, maracujá ou limonada.", foto:"fotos/foto09.jpg"},
+  {id:10, nome:"Pudim de leite",           preco:9.00,  cat:"Sobremesas", desc:"Pudim de leite condensado, feito na casa.", foto:"fotos/foto10.jpg"},
+];
+/* ============ EDITE AQUI — FIM ============ */
+
+document.getElementById("topo-nome").textContent = NOME;
+document.title = NOME + " | Marmita em " + CIDADE + " — Cardápio e Pedido no WhatsApp";
+document.getElementById("delivery").innerHTML =
+  "🚚 <b>Taxa de entrega:</b> " + TAXA + "<br>⏱️ <b>Tempo médio:</b> " + TEMPO +
+  "<br>📍 <b>Bairros atendidos:</b> " + BAIRROS +
+  "<br>💳 <b>Pagamento:</b> " + PAGAMENTO;
+document.getElementById("local").innerHTML =
+  "📍 <b>Endereço:</b> " + ENDERECO + "<br>🕐 <b>Horário:</b> " + HORARIO +
+  "<br>📱 <b>WhatsApp:</b> peça pelo botão verde em qualquer tela.";
+
+let catAtual = "Todos";
+const carrinho = {};
+const fmt = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+
+function renderCats(){
+  document.getElementById("cats").innerHTML = CATEGORIAS.map(c =>
+    `<button class="${c===catAtual?'on':''}" onclick="catAtual='${c}';render()">${c}</button>`).join("");
+}
+function render(){
+  renderCats();
+  const q = (document.getElementById("busca").value || "").toLowerCase();
+  const lista = ITENS.filter(i => (catAtual==="Todos" || i.cat===catAtual) &&
+    (i.nome.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML = lista.map(i => {
+    const n = carrinho[i.id] || 0;
+    return `<div class="card">
+      <div class="foto"><img src="${i.foto}" alt="${i.nome}" onerror="this.style.display='none';this.parentElement.innerHTML='COLOQUE SUA FOTO AQUI'"></div>
+      <div class="info"><h3>${i.nome}</h3><div class="desc">${i.desc}</div>
+      <div class="preco">${fmt(i.preco)}</div>
+      <div class="qtd"><button onclick="muda(${i.id},-1)">−</button><span>${n}</span><button onclick="muda(${i.id},1)">+</button></div>
+      <button class="add" onclick="muda(${i.id},1)">Adicionar</button></div></div>`;
+  }).join("") || "<p style='padding:0 16px;color:#666'>Nada encontrado nessa busca.</p>";
+  atualizaCarrinho();
+}
+function muda(id, d){
+  carrinho[id] = Math.max(0, (carrinho[id] || 0) + d);
+  if (carrinho[id] === 0) delete carrinho[id];
+  render();
+}
+function atualizaCarrinho(){
+  let total = 0, n = 0;
+  for (const id in carrinho){ const it = ITENS.find(x => x.id == id); total += it.preco * carrinho[id]; n += carrinho[id]; }
+  document.getElementById("resumo").textContent = "Seu pedido (" + n + (n === 1 ? " item)" : " itens)");
+  document.getElementById("total").textContent = "Total: " + fmt(total);
+}
+function pedir(){
+  let linhas = ["Olá, " + NOME + "! Quero fazer um pedido:", ""];
+  let total = 0;
+  for (const id in carrinho){
+    const it = ITENS.find(x => x.id == id);
+    linhas.push("• " + carrinho[id] + "x " + it.nome + " — " + fmt(it.preco * carrinho[id]));
+    total += it.preco * carrinho[id];
+  }
+  if (total === 0){ alert("Escolha pelo menos um item do cardápio antes de enviar o pedido."); return; }
+  linhas.push("", "Total: " + fmt(total));
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(linhas.join("\n")), "_blank");
+}
+render();
+</script>
+</body>
+</html>
